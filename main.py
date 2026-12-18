@@ -91,22 +91,33 @@ def func_28(matrix):
 
 
 def func_32(matrix):
-    """Удалить строку и столбец, на пересечении которых расположен минимальный элемент."""
+    """Удалить строку и столбец с минимальным элементом."""
+
+    if len(matrix) < 2 or len(matrix[0]) < 2:
+        print("Матрица слишком маленькая для удаления.")
+        return matrix
+
     min_val = matrix[0][0]
     min_row, min_col = 0, 0
+
     for i in range(len(matrix)):
         for j in range(len(matrix[i])):
             if matrix[i][j] < min_val:
                 min_val = matrix[i][j]
                 min_row, min_col = i, j
-    print(f"Минимальный элемент: {min_val} на позиции [{min_row}][{min_col}]")
 
-    del matrix[min_row]
-    for i in range(len(matrix)):
-        del matrix[i][min_col]
-    print("Матрица после удаления строки и столбца:")
-    print_matrix(matrix)
-    return matrix
+    print(f"Минимальный элемент: {min_val}")
+
+    result = [
+        [matrix[i][j] for j in range(len(matrix[i])) if j != min_col]
+        for i in range(len(matrix))
+        if i != min_row
+    ]
+
+    print("Матрица после удаления:")
+    print_matrix(result)
+
+    return result
 
 
 def main():
