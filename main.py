@@ -67,15 +67,14 @@ def func_17(matrix):
 
 def func_24(matrix):
     """Найти номер строки и столбца максимального элемента."""
-    max_val = matrix[0][0]
-    max_row, max_col = 0, 0
+    max_val = max(max(row) for row in matrix)
+
     for i in range(len(matrix)):
         for j in range(len(matrix[i])):
-            if matrix[i][j] > max_val:
-                max_val = matrix[i][j]
-                max_row, max_col = i, j
-    print(f"Максимальный элемент: {max_val}")
-    print(f"Его индексы: строка {max_row}, столбец {max_col}")
+            if matrix[i][j] == max_val:
+                print(f"Максимальный элемент: {max_val}")
+                print(f"Его индексы: строка {i}, столбец {j}")
+                return max_val, i, j
 
 
 def func_28(matrix):
