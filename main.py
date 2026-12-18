@@ -30,16 +30,19 @@ def create_auto(w, h):
     return [[random.randint(0, 100) for _ in range(w)] for _ in range(h)]
 
 def input_size():
-    try:
-        w = int(input("Введите ширину (столбцы): "))
-        h = int(input("Введите высоту (строки): "))
-        if w <= 0 or h <= 0:
-            print("Размеры должны быть больше нуля.")
-            return None, None
-        return w, h
-    except ValueError:
-        print("Ошибка: введите целые числа.")
-        return None, None
+    while True:
+        try:
+            w = int(input("Введите ширину (столбцы): "))
+            h = int(input("Введите высоту (строки): "))
+
+            if w <= 0 or h <= 0:
+                print("Размеры должны быть больше нуля.")
+                continue
+
+            return w, h
+
+        except ValueError:
+            print("Ошибка: введите целые числа.")
 
 def func_5(matrix):
     """Вывести на экран элементы массива, кратные 5, и их индексы."""
